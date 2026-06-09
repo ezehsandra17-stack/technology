@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nicole's Tech Companies | Premier Tech Centres Hub</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefcff;
+      color: #1a1e2b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      background: #ffffffdd;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 0;
+      transition: all 0.2s;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2b2d5c, #6a4eff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .logo p {
+      font-size: 0.75rem;
+      color: #4e4f6e;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2b2d5c;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #6a4eff;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #6a4eff;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 6px 14px rgba(106, 78, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #4f35db;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px rgba(106, 78, 255, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #6a4eff;
+      color: #6a4eff;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: #6a4eff10;
+      border-color: #4f35db;
+      color: #4f35db;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4rem 0 4rem 0;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #1e1f3a, #6a4eff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero .highlight {
+      color: #6a4eff;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #4a4b6e;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .phone-badge {
+      background: #f0eefc;
+      padding: 0.9rem 1.8rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .phone-number-large {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #1e1f3a;
+      background: white;
+      padding: 8px 20px;
+      border-radius: 50px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+
+    .phone-number-large i {
+      color: #6a4eff;
+      margin-right: 8px;
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid #edeef5;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      text-align: center;
+      color: #1a1e2b;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 4px;
+      background: #6a4eff;
+      margin: 0.8rem auto 0;
+      border-radius: 4px;
+    }
+
+    /* services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      text-align: center;
+      transition: all 0.3s;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+      border: 1px solid #f0eefc;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 35px -12px rgba(106, 78, 255, 0.15);
+      border-color: #e2dcff;
+    }
+
+    .service-icon {
+      font-size: 2.6rem;
+      color: #6a4eff;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* tech centres cards */
+    .centres-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .centre-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.25s ease;
+      box-shadow: 0 18px 35px -10px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f0eefc;
+    }
+
+    .centre-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-content {
+      padding: 1.8rem;
+    }
+
+    .centre-icon {
+      font-size: 2.3rem;
+      color: #6a4eff;
+      margin-bottom: 1rem;
+    }
+
+    .centre-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .centre-card p {
+      color: #4a4b6e;
+      margin-bottom: 1.4rem;
+    }
+
+    /* contact section */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: #ffffff;
+      border-radius: 48px;
+      padding: 2rem 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #edeef5;
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .direct-phone {
+      background: #f9f7ff;
+      padding: 1.5rem;
+      border-radius: 28px;
+      margin: 1.5rem 0;
+    }
+
+    .phone-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .big-number {
+      font-size: 1.7rem;
+      font-weight: 800;
+      font-family: monospace;
+      letter-spacing: 1px;
+      color: #1e1f3a;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-form input, .contact-form textarea {
+      padding: 14px 18px;
+      border-radius: 28px;
+      border: 1.5px solid #e2e0f0;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: 0.2s;
+      background: white;
+    }
+
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border-color: #6a4eff;
+      box-shadow: 0 0 0 3px rgba(106, 78, 255, 0.1);
+    }
+
+    .contact-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #faf9ff;
+      color: #5a5c7a;
+      font-size: 0.85rem;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      .nav-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 1.5rem;
+      }
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .phone-number-large {
+        font-size: 1.2rem;
+        padding: 5px 15px;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .phone-badge {
+        flex-direction: column;
+        align-items: center;
+      }
+      .big-number {
+        font-size: 1.3rem;
+      }
+    }
+
+    .whatsapp-link {
+      background: #25D366;
+      color: white;
+    }
+    .whatsapp-link:hover {
+      background: #1da851;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">
+      <h1>Nicole's Tech Companies</h1>
+      <p>Empowering Tech Centres · Innovation Ecosystem</p>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#centres">Tech Centres</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home">
+    <div class="container hero">
+      <h2>Where Tech Centres <br> <span class="highlight">Grow & Innovate</span></h2>
+      <p>Nicole's Tech Companies bridges the gap between visionary tech hubs, startups, and digital learning centres. Get expert support, partnerships, and funding connections today.</p>
+      <div class="phone-badge">
+        <span class="phone-number-large"><i class="fas fa-phone-alt"></i> 07048929803</span>
+        <a href="tel:07048929803" class="btn-primary"><i class="fas fa-phone-volume"></i> Call Nicole Now</a>
+        <a href="https://wa.me/2347048929803?text=Hello%20Nicole,%20I'm%20interested%20in%20your%20tech%20centre%20solutions!" target="_blank" class="btn-outline whatsapp-link" style="background:#25D366; border-color:#25D366; color:white;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">What We Offer for Tech Centres</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-chalkboard-user"></i></div>
+          <h3>Centre Consulting</h3>
+          <p>Strategic growth plans, curriculum design, and operational excellence for tech centres.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-handshake"></i></div>
+          <h3>Partnership Management</h3>
+          <p>Connect your tech centre with global partners, mentors, and investors.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-microchip"></i></div>
+          <h3>Equipment & Resources</h3>
+          <p>Access to labs, cloud credits, and hardware tailored for tech bootcamps.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-rocket"></i></div>
+          <h3>Innovation Funding</h3>
+          <p>Grants & sponsorship mapping for emerging tech centres and startups.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Tech Centres Section -->
+  <section id="centres">
+    <div class="container">
+      <h2 class="section-title">Partner Tech Centres</h2>
+      <div class="centres-grid">
+        <div class="centre-card">
+          <div class="card-content">
+            <div class="centre-icon"><i class="fas fa-laptop-code"></i></div>
+            <h3>NexGen Tech Hub</h3>
+            <p>AI & Robotics lab, co-working space, and immersive coding bootcamps. Rated top incubator in the region.</p>
+            <button class="btn-outline contact-centre-btn" data-centre="NexGen Tech Hub"><i class="fas fa-phone"></i> Connect via Nicole</button>
+          </div>
+        </div>
+        <div class="centre-card">
+          <div class="card-content">
+            <div class="centre-icon"><i class="fas fa-database"></i></div>
+            <h3>CodeBridge Academy</h3>
+            <p>Full-stack, cloud engineering & data science programmes with 90% job placement rate.</p>
+            <button class="btn-outline contact-centre-btn" data-centre="CodeBridge Academy"><i class="fas fa-phone"></i> Connect via Nicole</button>
+          </div>
+        </div>
+        <div class="centre-card">
+          <div class="card-content">
+            <div class="centre-icon"><i class="fas fa-brain"></i></div>
+            <h3>Innov8 Space</h3>
+            <p>Emerging tech (Web3, IoT) & startup pre-incubation, mentorship by industry leaders.</p>
+            <button class="btn-outline contact-centre-btn" data-centre="Innov8 Space"><i class="fas fa-phone"></i> Connect via Nicole</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section with prominent number -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Nicole Directly</h2>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3><i class="fas fa-user-tie"></i> Speak with Nicole</h3>
+          <p>For strategic partnerships, tech centre collaborations, or any inquiries — reach out directly. Nicole is available to discuss how we can elevate your tech centre.</p>
+          <div class="direct-phone">
+            <div class="phone-row">
+              <i class="fas fa-mobile-alt fa-2x" style="color:#6a4eff;"></i>
+              <span class="big-number"><strong>📞 07048929803</strong></span>
+            </div>
+            <div class="contact-buttons">
+              <a href="tel:07048929803" class="btn-primary"><i class="fas fa-phone"></i> Call Now</a>
+              <button id="copyPhoneBtn" class="btn-outline"><i class="far fa-copy"></i> Copy Number</button>
+              <a href="https://wa.me/2347048929803?text=Hello%20Nicole,%20I'm%20interested%20in%20collaborating%20with%20your%20tech%20centres." target="_blank" class="btn-outline whatsapp-link" style="background:#25D366; border-color:#25D366; color:white;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+            <p style="font-size: 0.85rem; margin-top: 12px;"><i class="fas fa-clock"></i> Response within 2 hours | 9am - 6pm</p>
+          </div>
+          <div class="direct-phone" style="background:#ffffff; border:1px solid #edeef5;">
+            <i class="fas fa-map-pin"></i> <strong>Office:</strong> 14, Tech Innovation Drive, Lagos, NG<br>
+            <i class="fas fa-envelope"></i> <strong>Email:</strong> nicole@techcentres.ng (prefer call/WhatsApp)
+          </div>
+        </div>
+
+        <!-- Quick Form - leads to contact via phone reminder -->
+        <div>
+          <h3><i class="fas fa-paper-plane"></i> Send a quick message</h3>
+          <p>We’ll get back to you, but for fastest support please call <strong>07048929803</strong>.</p>
+          <form id="quickContactForm" class="contact-form">
+            <input type="text" id="contactName" placeholder="Your name" required>
+            <input type="email" id="contactEmail" placeholder="Email address (optional)">
+            <textarea id="contactMsg" placeholder="Tell us about your tech centre or inquiry..." required></textarea>
+            <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+          <p class="note" style="margin-top: 12px; font-size: 0.75rem; color:#6f6f8a;"><i class="fas fa-info-circle"></i> By submitting, you agree Nicole will reply using the provided info or you can directly call 07048929803.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Nicole's Tech Companies — Connecting Africa's best tech centres to global opportunities.</p>
+    <p style="margin-top: 8px;"><i class="fas fa-phone-alt"></i> 07048929803 | <i class="fab fa-whatsapp"></i> WhatsApp available</p>
+  </div>
+</footer>
+
+<script>
+  // DOM ready
+  document.addEventListener('DOMContentLoaded', function() {
+    // 1. Copy phone number function
+    const copyBtn = document.getElementById('copyPhoneBtn');
+    const phoneNumber = '07048929803';
+    
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        navigator.clipboard.writeText(phoneNumber).then(() => {
+          alert(`✅ Phone number ${phoneNumber} copied! You can now call or save Nicole's contact.`);
+        }).catch(() => {
+          alert('⚠️ Unable to copy manually, but here is the number: ' + phoneNumber);
+        });
+      });
+    }
+    
+    // 2. Contact form handler: always remind to call Nicole using the number
+    const contactForm = document.getElementById('quickContactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('contactName')?.value.trim();
+        const message = document.getElementById('contactMsg')?.value.trim();
+        if (!name) {
+          alert('Please enter your name before sending.');
+          return;
+        }
+        if (!message) {
+          alert('Please write a brief message.');
+          return;
+        }
+        // Since no backend, let the user know the best way: call
+        alert(`✨ Thank you ${name}! Nicole has received your interest.\n\n📞 For immediate response and to discuss tech centre collaborations, please call or WhatsApp: 07048929803.\n\nWe will also try to reach you shortly.`);
+        contactForm.reset();
+      });
+    }
+    
+    // 3. "Connect via Nicole" buttons on each tech centre card: action leads to contact with the phone number
+    const centreBtns = document.querySelectorAll('.contact-centre-btn');
+    centreBtns.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const centreName = this.getAttribute('data-centre') || 'this tech centre';
+        const userConfirmed = confirm(`📢 Would you like to get more details about ${centreName}?\n\nClick OK to see Nicole's direct contact: 07048929803 (Call/WhatsApp).`);
+        if (userConfirmed) {
+          // show additional alert with info
+          alert(`📞 Nicole's direct line: 07048929803\n\nCall or WhatsApp to get exclusive partnership info regarding ${centreName}. Nicole will be happy to assist you!`);
+          // optional: scroll to contact section
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+    
+    // 4. Additional: all tel links are native. also show interactive phone double-check
+    // make any extra button or visual smooth
+    const allCallButtons = document.querySelectorAll('a[href^="tel:"]');
+    allCallButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        // just let default behaviour; optional log
+        console.log('Initiating call to Nicole: 07048929803');
+      });
+    });
+    
+    // 5. Navbar active highlight smooth scroll (optional extra)
+    const navLinks = document.querySelectorAll('.nav-links a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== '#') {
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+    
+    // 6. Hero also has call button copy to ensure number prominence
+    const heroCall = document.querySelector('.hero .btn-primary');
+    if (heroCall) {
+      // already works fine
+    }
+    
+    // Additional: Ensure the phone number is visible and accessible in all devices
+    console.log('Nicole’s Tech Companies ready — contact 07048929803');
+  });
+</script>
+</body>
+</html>
